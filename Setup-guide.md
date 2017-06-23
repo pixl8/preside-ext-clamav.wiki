@@ -20,3 +20,23 @@ Once installed, you can can configure the extension through the Preside admin in
 * **Enable for admin**, i.e. tick to enable scanning of files uploaded by administrators
 * **Enable for web**, i.e. tick to enable scanning of files uploaded by website visitors who are not authenticated admin users
 * **Threat behaviour**, choose the appropriate action for your use case. All actions will remove the file but you have the additional options to either throw an error or carry on silently
+
+# Use the library in custom validators
+
+At present, the extension cannot automatically add validators to your forms to provide useful error messages to your users when a file threat has been detected. However, a validator is provided that you can add manually to your form definitions, etc. For example:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<form i18nBaseUri="forms.jobapplication:">
+    <tab id="default">
+        <fieldset id="default">
+            <!-- ... -->
+            <field name="cv" control="fileupload" required="false">
+                <!-- add the validation rule, 'clamAvCleanFile' to your field definitions -->
+                <rule validator="clamAvCleanFile" />
+            </field>
+            <!-- ... -->
+        </fieldset>
+    </tab>
+</form>
+```
