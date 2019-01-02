@@ -6,7 +6,8 @@ The extension requires that ClamAV is installed on the system running Preside. O
 
 ```
 apt-get update
-apt-get install clamav-daemon freshclam
+apt-get install clamav-daemon
+freshclam
 service clamav-daemon start
 service clamav-freshclam start
 ```
