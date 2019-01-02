@@ -4,10 +4,12 @@ This guide assumes that you have already installed the clamav extension and wish
 
 The extension requires that ClamAV is installed on the system running Preside. On Ubuntu / Debian servers, this is as simple as:
 
+```
 apt-get update
 apt-get install clamav-daemon freshclam
 service clamav-daemon start
 service clamav-freshclam start
+```
 
 Head over to the ClamAV Website for instructions on how to do so for your system if not covered by the above.
 
